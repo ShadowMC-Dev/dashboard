@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Apply - ShadowMC</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1 id="applyTitle">Staff Apply</h1>
+    <form id="applyForm">
+      <label>Your Name</label>
+      <input type="text" name="name" required>
+
+      <label>Discord Username</label>
+      <input type="text" name="discord" required>
+
+      <label>Your Age</label>
+      <input type="number" name="age" required>
+
+      <label>Your Country</label>
+      <input type="text" name="country" required>
+
+      <label>Your Activity</label>
+      <input type="text" name="activity" required>
+
+      <label>Your Experience</label>
+      <input type="text" name="experience" required>
+
+      <label>Servers You Worked In</label>
+      <input type="text" name="servers" required>
+
+      <label>Why Did You Choose Us?</label>
+      <textarea name="why" required></textarea>
+
+      <button type="submit">Submit</button>
+    </form>
+    <a href="index.html"><button>Back</button></a>
+  </div>
+
+  <script>
+    document.getElementById("applyForm").addEventListener("submit", function(e){
+      e.preventDefault();
+
+      const data = new FormData(this);
+      let msg = "";
+      data.forEach((v,k)=>{ msg += `${k}: ${v}\n`; });
+
+      // Send to Discord Webhook (replace URL with yours)
+      fetch("YOUR_DISCORD_WEBHOOK_URL", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content: "📩 New Staff Application:\n" + msg })
+      }).then(()=> alert("Application submitted! Check Discord."));
+    });
+  </script>
+</body>
+</html>
